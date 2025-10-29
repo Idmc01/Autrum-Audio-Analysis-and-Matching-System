@@ -1,0 +1,14 @@
+# Entorno virtual
+.venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+
+# Archivos locales de base de datos
+*.db
+
+# Archivos de salida y pruebas
+data/
+out/
+*.atm

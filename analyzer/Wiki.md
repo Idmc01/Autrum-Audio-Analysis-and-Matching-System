@@ -1,0 +1,4 @@
+- **Ventaneo:** Hacemos esto para que la FFT analice 'contenido en frecuencia' por tramo del tiempo. Se puede graficar como evoluciona 'espectrograma'
+- **Ventana de Ponderacion (Hann)** Antes de FFT, multiplicamos cada tramo por una centana Hann
+- **FFT real (rfft)** Porque el audio es real, y solo necesitamos a mitad positiva. Mas eficiente y da directamente lo que quieres graficar.
+- **MAgnitud en dB** Visualizar, convertimos la magnitud a decibelios. Normalizamos simple por `N_FFT` para que el nivel no dependa tanto del tamano de la ventana.s

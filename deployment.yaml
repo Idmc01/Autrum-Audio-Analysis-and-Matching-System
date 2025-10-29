@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autrum-server
+  labels:
+    app: autrum
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: autrum
+  template:
+    metadata:
+      labels:
+        app: autrum
+    spec:
+      containers:
+        - name: autrum-server
+          image: autrum-server:1.0
+          imagePullPolicy: Never   # <- importante para Docker Desktop
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: raw-volume
+              mountPath: /mnt/data/raw
+            - name: zarr-volume
+              mountPath: /mnt/data/zarr
+            - name: db-volume
+              mountPath: /mnt/data/db
+      volumes:
+        - name: raw-volume
+          hostPath:
+            path: /data/autrum/raw
+            type: DirectoryOrCreate
+        - name: zarr-volume
+          hostPath:
+            path: /data/autrum/zarr
+            type: DirectoryOrCreate
+        - name: db-volume
+          hostPath:
+            path: /data/autrum/db
+            type: DirectoryOrCreate
